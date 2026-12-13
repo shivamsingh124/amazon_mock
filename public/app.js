@@ -15,7 +15,7 @@ function iotBox(d) {
 }
 function renderHome() {
   document.getElementById("device-grid").innerHTML = devices.map(d => `<article class="category dev-card">${art(d)}<span class="badge">Works with Alexa</span>
-    <h3>${escapeHtml(d.name)}</h3><div class="rating">★ ${d.rating} <span>(${d.ratings})</span></div><div class="price">${inr(d.price)}</div>
+    <h3 title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</h3><div class="rating">★ ${d.rating} <span>(${d.ratings})</span></div><div class="price">${inr(d.price)} ${d.mrp > d.price ? `<small class="mrp">M.R.P: <del>${inr(d.mrp)}</del></small>` : ""}</div>
     <button class="yellow" onclick="openProduct('${d.id}')">View product</button></article>`).join("");
 }
 function openProduct(id) {
@@ -24,7 +24,7 @@ function openProduct(id) {
   document.getElementById("p-image").innerHTML = art(d, "p-art");
   document.getElementById("p-info").innerHTML = `<small class="muted">Visit the ${escapeHtml(d.brand)} Store</small><h1>${escapeHtml(d.name)}</h1>
     <div class="rating">★ ${d.rating} <span>(${d.ratings} ratings)</span></div><hr/><span class="deal">Limited time deal</span> <span class="badge">Works with Alexa</span>
-    <div class="price large">${inr(d.price)} <del>${inr(d.mrp)}</del></div><small class="muted">Inclusive of all taxes</small>
+    <div class="price large">${inr(d.price)} ${d.mrp > d.price ? `<del>${inr(d.mrp)}</del> <span class="off">-${Math.round((1 - d.price / d.mrp) * 100)}%</span>` : ""}</div><small class="muted">Inclusive of all taxes</small>
     <ul>${d.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>${iotBox(d)}
     <p class="delivery">FREE delivery <b>Wednesday</b> · In stock</p>
     <button class="yellow wide" onclick="showPage('checkout')">Buy Now</button><p class="tiny muted">Demo storefront – no real purchase or payment will occur.</p>`;
@@ -42,7 +42,7 @@ function docsFor(d) {
 }
 function renderConfirmation() {
   const d = current;
-  document.getElementById("c-line").innerHTML = `<div class="dev-art" style="width:110px;height:90px;font-size:44px">${d.img ? `<img src="${d.img}"/>` : d.icon}</div><div><b>${escapeHtml(d.name)}</b><p>Qty: 1 · ${inr(d.price)}</p><p class="green">Arriving in 2–4 days (simulated)</p></div>`;
+  document.getElementById("c-line").innerHTML = `<div class="dev-art" style="width:110px;height:110px;flex:none">${d.img ? `<img src="${d.img}"/>` : d.icon}</div><div><b>${escapeHtml(d.name)}</b><p>Qty: 1 · ${inr(d.price)}</p><p class="green">Arriving in 2–4 days (simulated)</p></div>`;
   document.getElementById("doc-list").innerHTML = docsFor(d).map(x => `<div class="doc"><span class="pdf">PDF</span><div><b>${x.name}</b><small>${x.label}</small></div><span class="attached">Ingested to Alexa</span></div>`).join("");
   document.getElementById("track-results").innerHTML = "";
   const steps = ["Order linked to your Amazon account", "Device registered with Alexa Smart Home (" + d.iot.model + ")", "IoT specs and interfaces published to your Alexa account", "Device appears in the Alexa app, ready for voice control"];

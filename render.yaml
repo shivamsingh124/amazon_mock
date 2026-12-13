@@ -7,7 +7,5 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: CAM_MODE
-        value: mock
       - key: NODE_VERSION
         value: 20

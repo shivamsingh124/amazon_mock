@@ -4,68 +4,60 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#131921"/>
-  <title>Amazon Product Companion Demo</title>
+  <title>Online Shopping site in India: Shop Online for Smart Home, Appliances and more</title>
   <link rel="stylesheet" href="/style.css"/>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#" onclick="showPage('home');return false">amazon<span>.in</span></a>
-  <div class="deliver">Deliver to<br><b>India</b></div>
-  <div class="search"><span>All</span><input placeholder="Search Amazon.in"/><button>⌕</button></div>
-  <div class="navitem">Hello, sign in<br><b>Account & Lists</b></div>
-  <div class="navitem">Returns<br><b>& Orders</b></div>
-  <div class="cart">🛒 <b>Cart</b></div>
+  <a class="brand" href="#home" aria-label="amazon.in">amazon<span class="tld">.in</span></a>
+  <a class="deliver" href="#home"><span class="pin"></span><span>Delivering to Mumbai 400001<br><b>Update location</b></span></a>
+  <form class="search" id="search-form"><select id="search-cat" aria-label="Search category"><option value="">All</option></select><input id="search-input" placeholder="Search Amazon.in" aria-label="Search"/><button aria-label="Search"><span class="glass"></span></button></form>
+  <div class="navitem lang"><b>EN</b></div>
+  <div class="navitem">Hello, sign in<br><b>Account &amp; Lists</b></div>
+  <div class="navitem">Returns<br><b>&amp; Orders</b></div>
+  <div class="cart"><span class="cart-ico"></span><b>Cart</b></div>
 </header>
-<nav class="subnav"><span>☰ All</span><span>Fresh</span><span>MX Player</span><span>Sell</span><span>Best Sellers</span><span>Mobiles</span><span>Today's Deals</span><span>Customer Service</span><span>Electronics</span></nav>
+<nav class="subnav" id="subnav"></nav>
 
 <main id="home" class="page home">
-  <section class="hero">
-    <div><div class="eyebrow">ALEXA PRODUCT COMPANION DEMO</div><h1>Everything you need.<br/>A little help along the way.</h1>
-    <p>Shop a product and try a connected product-support experience.</p>
-    <button class="yellow" onclick="showPage('product')">Explore featured product</button></div>
-  </section>
-  <h2 class="section-title">Smart devices that connect to Alexa</h2>
-  <section class="cards" id="device-grid"></section>
+  <section class="carousel" id="carousel"></section>
+  <section class="cards" id="cat-cards"></section>
+  <section class="rail" id="rails"></section>
 </main>
 
-<main id="product" class="page product-layout hidden">
-  <div class="product-image" id="p-image"></div>
-  <section class="product-info" id="p-info"></section>
-</main>
+<main id="results" class="page hidden"><h2 class="section-title" id="results-title"></h2><section class="grid" id="grid"></section></main>
 
-<main id="checkout" class="page checkout hidden">
-  <h1>Choose your payment method</h1>
-  <div class="checkout-grid">
-    <section class="panel"><h2>Payment method</h2>
-      <label class="payment-option"><input type="radio" name="payment" checked/><span><b>Amazon Pay Wallet (Demo)</b><br/><small>Available balance: ₹50,000.00 (dummy)</small></span></label>
-      <label class="payment-option"><input type="radio" name="payment"/><span><b>Pay on delivery (Demo)</b><br/><small>No actual payment will be processed.</small></span></label>
-      <div class="notice">This is a simulated checkout. Do not enter real payment details.</div>
-    </section>
-    <aside class="panel summary"><h2>Order summary</h2><div class="summary-row"><span>Items:</span><b class="d-price"></b></div><div class="summary-row"><span>Delivery:</span><b class="green">FREE</b></div><hr/><div class="summary-row total"><span>Order total:</span><b class="d-price"></b></div><button class="yellow wide" onclick="placeOrder()">Use this payment method</button><p class="tiny muted">Simulated demo order only.</p></aside>
+<main id="product" class="page hidden"><div id="product-view"></div></main>
+
+<main id="confirmation" class="page hidden">
+  <section class="success"><span class="tick">&#10003;</span><div><h1>Order placed, thank you!</h1><p id="conf-delivery"></p></div></section>
+  <div class="conf-grid">
+    <section class="box"><h3>Order details</h3><p>Order number: <b id="conf-order"></b></p><p>Order total: <b id="conf-total"></b></p><p>Payment method: Pay on Delivery (demo)</p></section>
+    <section class="box"><h3>Shipping address</h3><p>Demo Customer<br>12, Example Street<br>Mumbai, Maharashtra 400001<br>India</p></section>
+    <section class="box"><h3>Item summary</h3><div class="product-line" id="conf-item"></div></section>
   </div>
-</main>
-
-<main id="confirmation" class="page confirmation hidden">
-  <section class="success"><span>✓</span><div><h1>Order placed, thank you!</h1><p>Confirmation email simulated. Your order is being prepared.</p></div></section>
-  <section class="orderbox"><b>Order # <span id="order-id"></span></b><p class="muted">Order date: Today · Payment: Amazon Pay Wallet (Demo)</p>
-    <div class="product-line" id="c-line"></div>
-  </section>
-  <section class="cam-panel">
-    <div class="cam-heading"><div><div class="eyebrow">PRODUCT DOCUMENTS</div><h2>Your product documents are ingested to Alexa</h2><p class="muted">Alexa can now answer questions from your manual, warranty, installation SOP and IoT spec sheet.</p></div><span class="cam-logo">alexa</span></div>
+  <section class="box"><h3>Service and warranty</h3><div id="conf-service"></div></section>
+  <section class="box cam-panel">
+    <div class="eyebrow">PRODUCT DOCUMENTS</div>
+    <h2>Connect product documents to Alexa</h2>
+    <p class="muted">Manual, warranty and installation documents for your purchase were uploaded when you placed the order.</p>
     <div class="doc-list" id="doc-list"></div>
-    <button id="ingest-btn" class="yellow" onclick="sendDocuments()">Track product with Alexa</button>
-    <div id="track-results"></div>
   </section>
-  <section class="cam-panel" id="alexa-connect">
-    <div class="cam-heading"><div><div class="eyebrow">ALEXA AUTO-CONNECT</div><h2>Setting up your device with Alexa</h2><p class="muted">Discovery uses the IoT specs below. No manual pairing needed.</p></div><span class="cam-logo">alexa</span></div>
-    <ol class="steps" id="connect-steps"></ol>
-  </section>
-  <button class="link-button" onclick="showPage('home')">Continue shopping</button>
+  <a class="link" href="#home">Continue shopping</a>
 </main>
 
 <div id="toast" class="toast hidden"></div>
-<footer><span>Amazon-style demo storefront</span><span>Hackathon prototype · No real orders or payments</span></footer>
-<script src="/devices.js"></script>
+<footer>
+  <a class="back-to-top" href="#home" onclick="window.scrollTo({top:0})">Back to top</a>
+  <div class="footer-cols">
+    <div><h4>Get to Know Us</h4><a>About Us</a><a>Careers</a><a>Press Releases</a></div>
+    <div><h4>Make Money with Us</h4><a>Sell on the store</a><a>Become an Affiliate</a><a>Advertise Your Products</a></div>
+    <div><h4>Payment Products</h4><a>Business Card</a><a>Shop with Points</a><a>Reload Your Balance</a></div>
+    <div><h4>Let Us Help You</h4><a>Your Account</a><a>Returns Centre</a><a>Help</a></div>
+  </div>
+  <p class="footer-legal"><a href="/iot-demo.html">Open the original Alexa IoT device demo</a></p>
+  <div class="footer-legal">amazon<span class="tld">.in</span> &nbsp; Demo storefront for a hackathon. Not affiliated with any retailer. No real orders or payments.</div>
+</footer>
 <script src="/app.js"></script>
 </body>
 </html>

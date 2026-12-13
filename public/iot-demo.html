@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#131921"/>
+  <title>Online Shopping site in India: Shop Online for Smart Home, Appliances and more</title>
+  <link rel="stylesheet" href="/iot-demo.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="amazon.in">amazon<span class="tld">.in</span></a>
+  <a class="deliver" href="#home"><span class="pin"></span><span>Delivering to Mumbai 400001<br><b>Update location</b></span></a>
+  <form class="search" id="search-form"><select id="search-cat" aria-label="Search category"><option value="">All</option></select><input id="search-input" placeholder="Search Amazon.in" aria-label="Search"/><button aria-label="Search"><span class="glass"></span></button></form>
+  <div class="navitem lang"><b>EN</b></div>
+  <div class="navitem">Hello, sign in<br><b>Account &amp; Lists</b></div>
+  <div class="navitem">Returns<br><b>&amp; Orders</b></div>
+  <div class="cart"><span class="cart-ico"></span><b>Cart</b></div>
+</header>
+<nav class="subnav" id="subnav"></nav>
+
+<main id="home" class="page home">
+  <section class="carousel" id="carousel"></section>
+  <section class="cards" id="cat-cards"></section>
+  <section class="rail" id="rails"></section>
+</main>
+
+<main id="results" class="page hidden"><h2 class="section-title" id="results-title"></h2><section class="grid" id="grid"></section></main>
+
+<main id="product" class="page hidden"><div id="product-view"></div></main>
+
+<main id="confirmation" class="page hidden">
+  <section class="success"><span class="tick">&#10003;</span><div><h1>Order placed, thank you!</h1><p id="conf-delivery"></p></div></section>
+  <div class="conf-grid">
+    <section class="box"><h3>Order details</h3><p>Order number: <b id="conf-order"></b></p><p>Order total: <b id="conf-total"></b></p><p>Payment method: Pay on Delivery (demo)</p></section>
+    <section class="box"><h3>Shipping address</h3><p>Demo Customer<br>12, Example Street<br>Mumbai, Maharashtra 400001<br>India</p></section>
+    <section class="box"><h3>Item summary</h3><div class="product-line" id="conf-item"></div></section>
+  </div>
+  <section class="box"><h3>Service and warranty</h3><div id="conf-service"></div></section>
+  <section class="box cam-panel">
+    <div class="eyebrow">PRODUCT DOCUMENTS</div>
+    <h2>Connect product documents to Alexa</h2>
+    <p class="muted">Manual, warranty and installation documents for your purchase were uploaded when you placed the order.</p>
+    <div class="doc-list" id="doc-list"></div>
+  </section>
+  <a class="link" href="#home">Continue shopping</a>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<footer>
+  <a class="back-to-top" href="#home" onclick="window.scrollTo({top:0})">Back to top</a>
+  <div class="footer-cols">
+    <div><h4>Get to Know Us</h4><a>About Us</a><a>Careers</a><a>Press Releases</a></div>
+    <div><h4>Make Money with Us</h4><a>Sell on the store</a><a>Become an Affiliate</a><a>Advertise Your Products</a></div>
+    <div><h4>Payment Products</h4><a>Business Card</a><a>Shop with Points</a><a>Reload Your Balance</a></div>
+    <div><h4>Let Us Help You</h4><a>Your Account</a><a>Returns Centre</a><a>Help</a></div>
+  </div>
+  <div class="footer-legal">amazon<span class="tld">.in</span> &nbsp; Demo storefront for a hackathon. Not affiliated with any retailer. No real orders or payments.</div>
+</footer>
+<script src="/iot-demo.js"></script>
+</body>
+</html>
